@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apple Watch 原生软件徒步场景支持调研报告</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.7;
+    color: #333;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px;
+    background: #f8f9fa;
+  }
+  h1 {
+    font-size: 28px;
+    color: #1a1a1a;
+    border-bottom: 3px solid #007aff;
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+  }
+  h2 {
+    font-size: 20px;
+    color: #1a1a1a;
+    margin-top: 36px;
+    margin-bottom: 16px;
+    padding-left: 12px;
+    border-left: 4px solid #007aff;
+  }
+  h3 {
+    font-size: 16px;
+    color: #444;
+    margin-top: 24px;
+    margin-bottom: 10px;
+  }
+  .meta {
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+  .verdict {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 16px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-left: 8px;
+  }
+  .verdict.ok { background: #e8f5e9; color: #2e7d32; }
+  .verdict.partial { background: #fff3e0; color: #e65100; }
+  .verdict.no { background: #ffebee; color: #c62828; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  th, td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+  }
+  th {
+    background: #f1f3f5;
+    font-weight: 600;
+    color: #555;
+  }
+  tr:last-child td { border-bottom: none; }
+  .card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 16px 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .card h3 { margin-top: 0; }
+  .quote {
+    background: #f1f3f5;
+    border-left: 3px solid #007aff;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 14px;
+    color: #555;
+    border-radius: 0 6px 6px 0;
+  }
+  .tag {
+    display: inline-block;
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-size: 12px;
+    padding: 2px 10px;
+    border-radius: 12px;
+    margin-right: 6px;
+  }
+  .tag.warn {
+    background: #fff3e0;
+    color: #e65100;
+  }
+  .tag.info {
+    background: #e3f2fd;
+    color: #1565c0;
+  }
+  a {
+    color: #007aff;
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  .summary {
+    background: #1a1a1a;
+    color: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 32px;
+  }
+  .summary h2 {
+    color: #fff;
+    border-left-color: #34c759;
+    margin-top: 0;
+  }
+</style>
+</head>
+<body>
+
+<h1>Apple Watch 原生软件徒步场景支持调研报告</h1>
+
+<p class="meta">
+  <strong>调研时间：</strong>2026年4月22日 |
+  <strong>样本量：</strong>106 条去重笔记 + 8 条热门笔记评论区 |
+  <strong>搜索关键词：</strong>Apple Watch 徒步记录轨迹、Apple Watch 健康 徒步、Apple Watch 活动 徒步、Apple Watch 导航 徒步、watchOS 徒步、Apple Watch 自带地图、Apple Watch 体能训练 户外
+</p>
+
+<h2>核心结论</h2>
+
+<table>
+  <tr>
+    <th>需求</th>
+    <th>原生支持情况</th>
+    <th>结论</th>
+  </tr>
+  <tr>
+    <td><strong>记录轨迹</strong></td>
+    <td>体能训练 APP 可记录，但需手动开启定位权限；省电/低电量模式下轨迹可能丢失或变成一个点</td>
+    <td><span class="verdict partial">勉强可用</span></td>
+  </tr>
+  <tr>
+    <td><strong>跟走轨迹</strong></td>
+    <td><strong>完全不支持</strong>。无法导入 GPX、无法加载别人分享的路线、无偏离提醒</td>
+    <td><span class="verdict no">不支持</span></td>
+  </tr>
+  <tr>
+    <td><strong>导航轨迹</strong></td>
+    <td>原生地图可导航，但主要针对骑车/开车；无徒步专用导航模式；需蜂窝网络</td>
+    <td><span class="verdict partial">部分可用</span></td>
+  </tr>
+</table>
+
+<h2>一、记录轨迹：体能训练 APP</h2>
+
+<h3>能做到什么</h3>
+<ul>
+  <li>记录运动类型（户外步行/徒步）</li>
+  <li>记录时间、距离、配速、心率、爬升高度</li>
+  <li>在 iPhone "健身" APP 中显示运动轨迹地图</li>
+  <li>闭合健身圆环（活动、锻炼、站立）</li>
+</ul>
+
+<h3>存在的问题（来自真实用户反馈）</h3>
+
+<div class="card">
+  <h3>问题 1：默认不记录轨迹，需手动开启定位权限</h3>
+  <div class="quote">"Apple Watch 不能记录轨迹，大概率是因为没有定位权限"</div>
+  <div class="quote">"体能训练选项在定位设置里没有"</div>
+  <div class="quote">"图中的全开了，也重新配对，行程还是只有那个绿点"</div>
+  <div class="quote">"我的全开了，但就只有起始点"</div>
+  <p>很多用户即使按照教程设置了，仍然无法看到完整轨迹。说明原生定位权限机制不够直观，上手门槛高。</p>
+</div>
+
+<div class="card">
+  <h3>问题 2：省电/低电量模式下轨迹丢失</h3>
+  <div class="quote">"省电模式打开之后轨迹就变成了一个点"</div>
+  <div class="quote">"低电量模式就不记录心率了"</div>
+  <div class="quote">"因为要骑2天，不想断轨迹，我暂停一晚上会被关后台吗"</div>
+  <div class="quote">"中间补充充电的话锻炼会断掉吗"</div>
+  <p><span class="tag warn">核心痛点</span> 徒步场景下续航焦虑迫使用户开省电模式，但省电模式下原生功能大幅缩水，轨迹和心率数据都受影响。</p>
+</div>
+
+<div class="card">
+  <h3>问题 3：SE 等入门型号功能受限</div>
+  <div class="quote">"请问se2能看到爬升吗"</div>
+  <div class="quote">"请问不会影响心率记录吗"</div>
+  <p>部分用户反映 SE 型号在健康数据维度上不如高端型号完整。</p>
+</div>
+
+<h2>二、跟走轨迹：原生<strong>完全不支持</strong></h2>
+
+<p>这是 Apple Watch 原生软件在徒步场景下<strong>最大的功能缺失</strong>。</p>
+
+<div class="card">
+  <h3>缺失的功能</h3>
+  <ul>
+    <li>❌ 无法导入 GPX 轨迹文件</li>
+    <li>❌ 无法加载别人分享的徒步路线</li>
+    <li>❌ 无偏离路线震动/声音提醒</li>
+    <li>❌ 无航点（水源、营地、CP点）标注</li>
+    <li>❌ 无离线地图预下载（watchOS 11 前）</li>
+  </ul>
+  <p>用户在徒步时如果需要跟走别人的路线，<strong>必须使用第三方 APP</strong>：</p>
+  <ul>
+    <li><strong>WorkOutDoors</strong>（Apple Watch 专用，可导入 GPX，偏离提醒，58元）</li>
+    <li><strong>两步路</strong>（手机找路线，配合手表使用）</li>
+  </ul>
+</div>
+
+<h2>三、导航轨迹：原生地图 APP</h2>
+
+<h3>能做到什么</h3>
+<ul>
+  <li>在手表上显示路线导航（抬腕可见）</li>
+  <li>支持骑车、开车、步行导航</li>
+  <li>watchOS 11 新增离线地图</li>
+</ul>
+
+<h3>存在的问题</h3>
+
+<div class="card">
+  <h3>问题 1：导航体验差，不适合徒步</h3>
+  <div class="quote">"知道但是不好用 特别是骑自行车 最好别用"</div>
+  <div class="quote">"这个只能苹果地图"</div>
+  <div class="quote">"高德地图在 Apple Watch 上是黑底白字+箭头，太抽象了"</div>
+  <p>原生地图导航主要是为城市道路设计，徒步场景下的山路、野路、岔路口等复杂地形无法精准指引。</p>
+</div>
+
+<div class="card">
+  <h3>问题 2：需要蜂窝网络</h3>
+  <div class="quote">"想请问一下导航搜索需要蜂窝嘛？"</div>
+  <div class="quote">"本来可以的，更新好就不行了"</div>
+  <p>没有蜂窝版的 Apple Watch 在山里无信号时，原生地图基本无法使用。</p>
+</div>
+
+<h2>四、续航：原生模式下的实际表现</h2>
+
+<table>
+  <tr>
+    <th>型号</th>
+    <th>使用场景</th>
+    <th>续航表现</th>
+  </tr>
+  <tr>
+    <td>Apple Watch S10</td>
+    <td>川西高海拔徒步</td>
+    <td><strong>勉强坚持到下山</strong>，坚持不到晚饭</td>
+  </tr>
+  <tr>
+    <td>Apple Watch Ultra 2</td>
+    <td>4小时徒步往返</td>
+    <td>剩余 <strong>48%</strong>，不充电可再坚持一天</td>
+  </tr>
+  <tr>
+    <td>Apple Watch S9</td>
+    <td>徒步+蜂窝</td>
+    <td><strong>不敢想一天充几次</strong></td>
+  </tr>
+  <tr>
+    <td>Apple Watch Series 9</td>
+    <td>一般徒步</td>
+    <td><strong>没法过夜</strong>，得赶快回家充电</td>
+  </tr>
+</table>
+
+<p><span class="tag warn">关键洞察</span> 用户普遍需要带充电宝，但充电时锻炼可能会中断。低电量模式下虽然能延长续航，但轨迹和心率记录会严重缩水。</p>
+
+<h2>五、watchOS 11 的新改进</h2>
+
+<div class="card">
+  <h3>新增功能</h3>
+  <ul>
+    <li><strong>离线地图</strong>：可以提前下载区域地图，无信号时使用</li>
+    <li><strong>训练负荷</strong>：更好的运动负荷分析</li>
+    <li><strong>活力评分</strong>：综合健康状态评估</li>
+  </ul>
+  <p><span class="tag info">评价</span> 离线地图是很大的进步，但<strong>仍不支持导入自定义轨迹</strong>，也无法像 WorkOutDoors 那样做偏离提醒。对于严肃徒步玩家来说，仍是"能用但不专业"。</p>
+</div>
+
+<h2>六、用户真实评价汇总</h2>
+
+<table>
+  <tr>
+    <th>需求场景</th>
+    <th>用户反馈</th>
+    <th>满意度</th>
+  </tr>
+  <tr>
+    <td>单日轻徒步（公园、郊山）</td>
+    <td>"普通运动用 S10 完全没问题"</td>
+    <td>⭐⭐⭐⭐⭐</td>
+  </tr>
+  <tr>
+    <td>记录轨迹回看</td>
+    <td>"设置好了能记录，但经常只有起始点"</td>
+    <td>⭐⭐⭐</td>
+  </tr>
+  <tr>
+    <td>跟走别人路线</td>
+    <td>"根本做不到，必须下 WorkOutDoors"</td>
+    <td>⭐</td>
+  </tr>
+  <tr>
+    <td>山路导航</td>
+    <td>"只能苹果地图，不好用，骑车的最好别用"</td>
+    <td>⭐⭐</td>
+  </tr>
+  <tr>
+    <td>多日重装/高海拔</td>
+    <td>"专业运动要选 Ultra 2，S10 坚持不到晚饭"</td>
+    <td>⭐⭐</td>
+  </tr>
+</table>
+
+<h2>七、总结：原生软件能满足什么，不能满趀什么</h2>
+
+<div class="card">
+  <h3>✅ 能满足的</h3>
+  <ul>
+    <li>记录基础运动数据（时间、距离、心率、爬升）</li>
+    <li>在健身 APP 中查看运动轨迹地图</li>
+    <li>闭合健身圆环，激励日常运动</li>
+    <li>日常健康监测（睡眠、心率、血氧）</li>
+    <li>watchOS 11 后支持离线地图查看</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>❌ 不能满足的</h3>
+  <ul>
+    <li>导入 GPX 轨迹跟走他人路线</li>
+    <li>偏离路线提醒（震动/声音）</li>
+    <li>航点标注（水源、营地、CP点）</li>
+    <li>专业级山路导航</li>
+    <li>长续航下的完整数据记录（省电模式会丢数据）</li>
+  </ul>
+</div>
+
+<div class="summary">
+  <h2>一句话结论</h2>
+  <p>Apple Watch 原生"活动"和"健康"软件<strong>能满足日常轻徒步的基础记录需求</strong>（时间、距离、心率、轨迹地图），但<strong>完全无法满足跟走轨迹、导航轨迹的专业需求</strong>。</p>
+  <p>对于严肃徒步玩家，原生软件是"玩具级别"——你需要 <strong>WorkOutDoors</strong>（导航+轨迹导入）+ <strong>两步路</strong>（找路线）+ <strong>充电宝</strong>（解决续航）的组合，才能让 Apple Watch 在户外真正可用。</p>
+</div>
+
+</body>
+</html>
